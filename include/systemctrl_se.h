@@ -396,6 +396,7 @@ typedef struct SEConfigARK {
     u8 umdspeed;
     u8 cpubus_clock;
     u8 overclock_table; // 0=auto, 1=early, 2=later
+    u8 overclock_cleanup; // 0 - Off, 1 - On
     u8 disable_pause;
     u8 hidedlc;
     u8 umdregion;

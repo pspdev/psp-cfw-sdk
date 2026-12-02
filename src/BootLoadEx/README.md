@@ -16,6 +16,18 @@ Also check the loadcore entry point, import table and both unpatch scans fit
 the selected range. A bootloader hook does not make firmware-specific CFW
 modules compatible with a different firmware.
 
+LME's custom PRX decoder only unscrambles LME-tagged modules. After restoring
+loadcore's decrypt and sign-check calls, it flushes the caches before returning
+to loadcore.
+
+The decoder regression test can be run with a host C compiler and PSP SDK
+headers:
+
+```
+cc -std=c99 -I include -I src/BootLoadEx -I "$(psp-config --pspsdk-path)/include" tests/test_lme_decrypt.c -o /tmp/test_lme_decrypt
+/tmp/test_lme_decrypt
+```
+
 On Linux, the host regression test can be run with:
 
 ```

@@ -95,9 +95,6 @@ extern "C" {
 #define CIPL_EXPLOIT_ID "cIPL" // loader name for Custom IPL
 #define DC_EXPLOIT_ID "DC" // loader name for Despertar del Cementerio
 
-// Syscon mem address used for 1.50 resume support
-#define SYSCON_SCRATCHPAD_RESUME_FW_ADDR 0x4
-
 /*
 Device identifier. Used as extension of psp_model.
 First two bits identify the device (PSP or PS Vita)

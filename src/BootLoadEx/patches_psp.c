@@ -200,6 +200,10 @@ int UnpackBootConfigPSP(char **p_buffer, int length) {
     int newsize;
     char *buffer = (void*)BOOTCONFIG_TEMP_BUFFER;
 
+    if (ble_config->seed_key && ble_config->seed_key[psp_model]) {
+        memcpy((void*)0xbfc00200, ble_config->seed_key[psp_model], 32);
+    }
+
     result = (*UnpackBootConfig)(*p_buffer, length);
     memcpy(buffer, *p_buffer, length);
     *p_buffer = buffer;

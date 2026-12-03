@@ -85,6 +85,7 @@ typedef struct {
     int (*extraPRXDecrypt)(void *, unsigned int, unsigned int *);
     int (*extraCheckExecFile)(unsigned char *, void *);
     int (*UnpackBootConfig)(char*, int);
+    void** seed_key;
 } BootLoadExConfig;
 
 
@@ -124,6 +125,10 @@ void unPatchLoadCoreCheckExec();
 extern int (* UnpackBootConfig)(char * buffer, int length);
 extern u32 UnpackBootConfigCall;
 extern u32 UnpackBootConfigArg;
+
+// available seed keys
+extern void* seed_key_639[];
+extern void* seed_key_620[];
 
 // pspbtcnf functions
 int SearchPrx(char *buffer, const char *modname);

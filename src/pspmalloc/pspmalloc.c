@@ -51,7 +51,13 @@ void *malloc(size_t size)
 
 void *memalign(unsigned int align, size_t size)
 {
-    if ( mainVpl < 0 || size == 0 || (align & (align - 1)) ) return NULL;
+    if ( size == 0 || (align & (align - 1)) ) return NULL;
+
+    /* mainVpl not created by the user, we'll need to create our own instead */
+    if ( mainVpl < 0 )
+    {
+        memcreate(16 * 1024); /* 16 KB for now */
+    }
 
     const uintptr_t *ptr = NULL;
     SceUID uid = mainVpl;
@@ -74,7 +80,7 @@ void *memalign(unsigned int align, size_t size)
 
 void free(void* ptr)
 {
-    if ( mainVpl < 0 || !ptr ) return; /* No VPL / invalid ptr */
+    if (!ptr) return; /* invalid ptr */
 
     SceUID uid = ((uintptr_t *)ptr)[-2]; /* Get saved Sce ID */
     void *original = (void *)((uintptr_t *)ptr)[-1]; /* Get saved pointer from previous 4 bytes */

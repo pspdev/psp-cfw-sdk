@@ -12,13 +12,14 @@ void memdestroy()
     if ( mainVpl < 0 ) return; /* No VPL to destroy */
     
     sceKernelDeleteVpl(mainVpl);
+    mainVpl = -1;
 }
 
 SceUID memcreate(SceSize vplSize)
 {
-    if ( mainVpl ) memdestroy(); /* If there's already a VPL created, delete that one (should we change this?) */
+    if ( mainVpl >= 0 ) memdestroy(); /* If there's already a VPL created, delete that one (should we change this?) */
 
-    mainVpl = sceKernelCreateVpl("Main VPL", PSP_MEMORY_PARTITION_USER, 0, vplSize, NULL);
+    mainVpl = sceKernelCreateVpl("pspmalloc_vpl", PSP_MEMORY_PARTITION_USER, 0, vplSize, NULL);
     return mainVpl;
 }
 
@@ -33,13 +34,19 @@ void *malloc(size_t size)
     }
 
     uintptr_t *ptr = NULL;
+    SceUID uid = mainVpl;
 
     /* We actually need to allocate an extra ptr to store the ptr */
-    if ( sceKernelTryAllocateVpl(mainVpl, size + sizeof(uintptr_t), (void **)&ptr) < 0 ) return NULL; /* No mem! */
+    size_t total_size = size + sizeof(uintptr_t)*2;
+    if ( sceKernelTryAllocateVpl(mainVpl, total_size, (void **)&ptr) < 0 ) {
+        uid = sceKernelAllocPartitionMemory(PSP_MEMORY_PARTITION_USER, "", PSP_SMEM_High, total_size, NULL);
+        if ( uid < 0 ) return NULL; /* No mem! */
+        ptr = sceKernelGetBlockHeadAddr(uid);
+    }
+    ptr[0] = uid;
+    ptr[1] = (uintptr_t)ptr; /* Save pointer in the first 4 bytes */
 
-    *ptr = (uintptr_t)ptr; /* Save pointer in the first 4 bytes */
-
-    return ++ptr; /* Return 2nd 4 bytes */
+    return &ptr[2]; /* Return 2nd 4 bytes */
 }
 
 void *memalign(unsigned int align, size_t size)
@@ -47,13 +54,20 @@ void *memalign(unsigned int align, size_t size)
     if ( mainVpl < 0 || size == 0 || (align & (align - 1)) ) return NULL;
 
     const uintptr_t *ptr = NULL;
+    SceUID uid = mainVpl;
 
     /* We need to allocate size + alignment + extra ptr because that's what it needs in the worst case scenario */
-    if ( sceKernelTryAllocateVpl(mainVpl, size + align + sizeof(uintptr_t), (void **)&ptr) < 0 ) return NULL;
+    size_t total_size = size + align + sizeof(uintptr_t)*2;
+    if ( sceKernelTryAllocateVpl(mainVpl, total_size, (void **)&ptr) < 0 ) {
+        uid = sceKernelAllocPartitionMemory(PSP_MEMORY_PARTITION_USER, "", PSP_SMEM_High, total_size, NULL);
+        if ( uid < 0 ) return NULL; /* No mem! */
+        ptr = sceKernelGetBlockHeadAddr(uid);
+    }
 
     /* Get next aligned byte */
-    uintptr_t *aligned = (uintptr_t*)(((uintptr_t)ptr + align + sizeof(uintptr_t) - 1) & ~(align - 1));
+    uintptr_t *aligned = (uintptr_t*)(((uintptr_t)ptr + align + sizeof(uintptr_t)*2 - 1) & ~(align - 1));
     aligned[-1] = (uintptr_t)ptr; /* Save pointer in the first 4 aligned bytes */
+    aligned[-2] = uid; /* Save Sce ID */
 
     return aligned; /* Return 2nd aligned 4 bytes */
 }
@@ -62,8 +76,13 @@ void free(void* ptr)
 {
     if ( mainVpl < 0 || !ptr ) return; /* No VPL / invalid ptr */
 
+    SceUID uid = ((uintptr_t *)ptr)[-2]; /* Get saved Sce ID */
     void *original = (void *)((uintptr_t *)ptr)[-1]; /* Get saved pointer from previous 4 bytes */
-    sceKernelFreeVpl(mainVpl, original);
+    if (uid == mainVpl)
+        sceKernelFreeVpl(mainVpl, original);
+    else {
+        sceKernelFreePartitionMemory(uid);
+    }
 }
 
 void *calloc(size_t n, size_t size)

@@ -1,6 +1,7 @@
 #ifndef _SYSTEMCTRL_EPI_H_
 #define _SYSTEMCTRL_EPI_H_
 
+#include <psptypes.h>
 #include <psploadcore.h>
 
 #define ADRENALINE_TITLEID "PSPEMUCFW"

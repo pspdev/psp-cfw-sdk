@@ -20,6 +20,6 @@ InitControl *sctrlHENGetInitControl(void);
 void sctrlHENTakeInitControl(int (*ictrl)(InitControl *));
 
 /** Balika's extension API, not part of OG M33 */
-int sctrlHENIsTestingTool(void)
+int sctrlHENIsTestingTool(void);
 
 #endif /* __SYSTEMCTRL_M33_H__ */

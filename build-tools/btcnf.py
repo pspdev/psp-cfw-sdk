@@ -169,14 +169,14 @@ class pspBtCnf:
         mod = Module(module_path, (flags << 16 | btmode))
         self.module_list.append(mod)
 
-    def loadText(self, fn):
+    def loadText(self, fn, fwver=0):
         with open(fn, "r") as f:
             line = f.readline().strip()
 
             while line.startswith('#'):
                 line = f.readline().strip()
 
-            self.fw_version = int(line, 16)
+            self.fw_version = fwver if fwver != 0 else int(line, 16)
 
             while True:
                 line = f.readline()
@@ -300,10 +300,13 @@ def main():
     cmd = sys.argv[1]
     fn = sys.argv[2]
     btcnf = pspBtCnf()
+    fwver = 0
+    if (len(sys.argv) > 3):
+        fwver = int(sys.argv[3], 16)
 
     if cmd.lower() == "build":
         nfn = os.path.splitext(fn)[0] + ".bin"
-        btcnf.loadText(fn)
+        btcnf.loadText(fn, fwver)
         btcnf.outputBin(nfn)
         print("%s done" % nfn)
     elif cmd.lower() == "extract" or cmd.lower() == "ext":

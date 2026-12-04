@@ -45,7 +45,6 @@ all:
 	$(MAKE) -C src/idstorage_ms
 	$(MAKE) -C src/libpspnodrm_helper
 	$(MAKE) -C src/libpspdownloader
-	$(MAKE) -C src/NidResolver
 	$(MAKE) -C src/optimized-allegrex
 	mkdir -p libs
 	mkdir -p include/iplsdk
@@ -98,7 +97,6 @@ all:
 	cp src/libpspnodrm_helper/*.a libs
 	cp src/libpspdownloader/*.a libs
 	cp src/libpspdownloader/pspdownloader.h include
-	cp src/NidResolver/*.a libs
 
 install: all
 	cp -r include/* $(PSPSDK)/include/
@@ -155,6 +153,5 @@ clean:
 	$(MAKE) -C src/idstorage_ms clean
 	$(MAKE) -C src/libpspnodrm_helper clean
 	$(MAKE) -C src/libpspdownloader clean
-	$(MAKE) -C src/NidResolver clean
 	$(MAKE) -C src/optimized-allegrex clean
 	

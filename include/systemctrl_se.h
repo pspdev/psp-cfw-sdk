@@ -182,6 +182,7 @@ typedef struct SEConfigM33 {
     int unccc;
     int nuc;
 } SEConfigM33;
+#define IS_M33_SECONFIG(config) (((SEConfigM33 *)config)->magic == SECONFIG_MAGIC_M33)
 
 // Binary compatible with M33
 #define SECONFIG_MAGIC_LME 0x4143454D
@@ -229,6 +230,7 @@ typedef struct {
 
     int reserved[3];
 } SEConfigLME;
+#define IS_LME_SECONFIG(config) (((SEConfigLME *)config)->magic == SECONFIG_MAGIC_LME)
 
 // PRO's SEConfig
 #define SECONFIG_MAGIC_PRO \
@@ -271,6 +273,7 @@ typedef struct SEConfigPRO {
     s16 retail_high_memory;
     s16 macspoofer;
 } SEConfigPRO;
+#define IS_PRO_SECONFIG(config) (((SEConfigPRO *)config)->magic == SECONFIG_MAGIC_PRO)
 
 // TN-CEF's SEConfig (Adrenaline-7)
 #define SECONFIG_MAGIC_TNCEF_1 0x31483943
@@ -297,6 +300,9 @@ typedef struct {
 	int forcehighmemory;
 	int executebootbin;
 } SEConfigTNCEF;
+#define IS_TNCEF_SECONFIG(config)                                 \
+    ((((SEConfigTNCEF *)config)->magic[0] == SECONFIG_MAGIC_TNCEF_1) \
+     && (((SEConfigTNCEF *)config)->magic[1] == SECONFIG_MAGIC_TNCEF_2))
 
 // Adrenaline's SEConfig
 #define SECONFIG_MAGIC_EPI1 0x192EFC3C

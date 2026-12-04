@@ -164,13 +164,6 @@ int UnpackBootConfigM33PSP(char *buffer, int length) {
     int result = length;
     int newsize = 0;
 
-    // Insert NID Resolver
-    newsize =
-        AddPRX(buffer, "/kd/init.prx", PATH_NIDRESOLVER + sizeof(FLASH0_PATH) - 2, 0x000000EF);
-    if (newsize > 0) {
-        result = newsize;
-    }
-
     // Insert SystemControl
     newsize = AddPRX(
         buffer, PATH_NIDRESOLVER + sizeof(FLASH0_PATH) - 2,

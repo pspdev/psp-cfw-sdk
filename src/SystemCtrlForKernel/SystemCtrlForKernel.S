@@ -66,7 +66,7 @@
 	IMPORT_FUNC  "SystemCtrlForKernel",0x5A35C948,sctrlSESetUmdFile
 #endif
 #ifdef F_SystemCtrlForKernel_0020
-	IMPORT_FUNC  "SystemCtrlForKernel",0xB64186D0,SetUmdFile
+	IMPORT_FUNC_WITH_ALIAS  "SystemCtrlForKernel",0xB64186D0,SetUmdFile,sctrlSESetUmdFile
 #endif
 #ifdef F_SystemCtrlForKernel_0021
 	IMPORT_FUNC  "SystemCtrlForKernel",0x8D5BE1F0,sctrlKernelSetInitApitype

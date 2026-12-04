@@ -172,15 +172,15 @@ typedef struct SEConfigM33 {
     int novshmenu; // dataAC30
     int usbcharge;
     int netupdate;
-    int hidepng;
-    int plugvsh; //
-    int pluggame;
-    int plugpop;
+    int hidepics;
+    int xmbplugins; //
+    int gameplugins;
+    int popsplugins;
     int versiontxt;
     int fastms; //
     int uncc;
     int unccc;
-    int nuc;
+    int bootconffileindex;
 } SEConfigM33;
 #define IS_M33_SECONFIG(config) (((SEConfigM33 *)config)->magic == SECONFIG_MAGIC_M33)
 

@@ -23,7 +23,6 @@
 #include <systemctrl_se.h>
 #include "bootloadex.h"
 #include <rebootexconfig.h>
-#include <systemctrl_ark.h>
 
 
 int psp_model = PSP_1000;

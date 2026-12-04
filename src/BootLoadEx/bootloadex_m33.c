@@ -1,0 +1,35 @@
+#include <string.h>
+
+#include <cfwmacros.h>
+#include <pspbtcnf.h>
+#include <rebootexconfig.h>
+#include <systemctrl.h>
+#include <systemctrl_se.h>
+
+#include "bootloadex.h"
+#include "bootloadex_m33.h"
+
+u8 g_recovery_mode = 0;
+
+void BtcnfPathHandlerM33(char* path){
+    char* suffix = "_umd.bin";
+    if (ble_config->boot_type == TYPE_REBOOTEX){
+        RebootexConfigM33 *rebootex_param = (void *)REBOOTEX_CONFIG;
+        switch (rebootex_param->iso_mode){
+            case MODE_MARCH33:
+                suffix = "_m33.bin";
+                break;
+            case MODE_NP9660:
+                suffix = "_np.bin";
+                break;
+            case MODE_UMD:
+            default: break;
+        }
+    }
+    if (g_recovery_mode) suffix = "_recovery.bin";
+    memcpy(&path[strlen(path) - 4], suffix, 8);
+}
+
+int UnpackBootConfigM33(char *buffer, int length){
+    return length;
+}

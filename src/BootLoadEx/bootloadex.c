@@ -76,6 +76,16 @@ void flushCache(void) {
     sceBootIcacheInvalidateAll();
 }
 
+void xor_cipher(u8* data, u32 size, u8* key, u32 key_size)
+{
+    u32 i;
+
+    for (i = 0; i < size; i++)
+    {
+        data[i] ^= key[i % key_size];
+    }
+}
+
 // Custom PRX Support
 int PRXDecryptPatched(PSPHeader* prx, unsigned int size, unsigned int * newsize)
 {

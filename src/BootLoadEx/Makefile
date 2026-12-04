@@ -6,16 +6,17 @@ C_OBJS = \
 	scanner.o \
 	pspbtcnf.o \
 	vitaflash.o \
+	seedkey639.o \
+	seedkey620.o \
+	seedkey570.o \
+	seedkey550.o \
+	seedkey500.o \
 	patches_psp.o \
 	patches_vita.o \
 	bootloadex_ark.o \
+	bootloadex_pro.o \
 	bootloadex_lme.o \
-	patches_psp_ark.o \
-	patches_psp_pro.o \
-	patches_psp_lme.o \
-	patches_psp_m33.o \
-	seedkey639.o \
-	seedkey620.o \
+	bootloadex_m33.o \
 
 
 OBJS = $(C_OBJS)

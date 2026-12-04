@@ -129,6 +129,9 @@ extern u32 UnpackBootConfigArg;
 // available seed keys
 extern void* seed_key_639[];
 extern void* seed_key_620[];
+extern void* seed_key_570[];
+extern void* seed_key_550[];
+extern void* seed_key_500[];
 
 // pspbtcnf functions
 int SearchPrx(char *buffer, const char *modname);
@@ -147,6 +150,7 @@ void configureBoot(BootLoadExConfig*);
 void findBootFunctions();
 void patchLoadCore(u32 entry);
 void patchRebootBuffer();
+void xor_cipher(u8* data, u32 size, u8* key, u32 key_size);
 
 // PSP IO functions
 extern int (* sceBootLfatOpen)(const char * filename);

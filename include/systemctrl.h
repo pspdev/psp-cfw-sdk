@@ -116,10 +116,8 @@ typedef int (*MDEC_HANDLER)(
     u32 blacklistsize, u32 type, u8 *xor_key1, u8 *xor_key2
 );
 
-#define SetSpeed sctrlHENSetSpeed
 #define FindProc sctrlHENFindFunction
 #define FindFunction sctrlHENFindFunction
-#define PatchSyscall sctrlHENPatchSyscall
 
 /**
  * Custom "link lib entry" handler.
@@ -990,6 +988,19 @@ u32 sctrlHENMakeSyscallStub(void *function);
 void sctrlHENSetSpeed(int cpu, int bus);
 
 /**
+ * Sets the speed for the cpu and bus.
+ *
+ * @param cpu The cpu speed.
+ * @param bus The bus speed.
+ *
+ * @attention Requires linking to `pspsystemctrl_kernel` stub to be
+ * available.
+ *
+ * @note Available on M33, LME, PRO, ARK and Epinephrine.
+ */
+void SetSpeed(int cpu, int bus);
+
+/**
  * Gets the true current speed of the cpu.
  *
  * @return integer representing the number of MHz of the CPU clock.
@@ -1085,6 +1096,22 @@ int sctrlKernelBootFrom(void);
  * @note Available on LME, PRO, ARK and Epinephrine.
  */
 void sctrlHENPatchSyscall(void *addr, void *newaddr);
+
+/**
+ * Changes a syscall to another function.
+ *
+ * This is achieved by modifying the syscall table to point to `newaddr` when
+ * calling the original syscall. This means that every system call to the
+ * original function (in any module) will execute the new function instead.
+ *
+ * @param[in] addr The address of the original function.
+ * @param[in] newaddr The address of the new function.
+ *
+ * @attention Requires linking to `pspsystemctrl_kernel` stub to be available.
+ *
+ * @note Available on M33, LME, PRO, ARK and Epinephrine.
+ */
+void PatchSyscall(u32 addr, void *newaddr);
 
 /**
  * Patch module by offset.

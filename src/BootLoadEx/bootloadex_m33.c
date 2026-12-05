@@ -27,7 +27,7 @@ void BtcnfPathHandlerM33(char* path){
         }
     }
     if (g_recovery_mode) suffix = "_recovery.bin";
-    memcpy(&path[strlen(path) - 4], suffix, 8);
+    memcpy(&path[strlen(path) - 4], suffix, strlen(suffix) + 1);
 }
 
 int UnpackBootConfigM33(char *buffer, int length){

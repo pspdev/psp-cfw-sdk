@@ -175,8 +175,13 @@ class pspBtCnf:
 
             while line.startswith('#'):
                 line = f.readline().strip()
-
-            self.fw_version = fwver if fwver != 0 else int(line, 16)
+                
+            if fwver != 0:
+                self.fw_version = fwver
+                if line:
+                    self.parseLine(line)
+            else:
+                self.fw_version = int(line, 16)
 
             while True:
                 line = f.readline()

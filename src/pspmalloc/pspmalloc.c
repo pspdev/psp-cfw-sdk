@@ -8,6 +8,11 @@
 extern void *memset(void * buffer_, int value, unsigned int size);
 
 static SceUID mainVpl = -1;
+static u8 useVpl = 1;
+
+void pspmalloc_init(int use_vpl){
+    useVpl = use_vpl;
+}
 
 /* I think we don't strictly need this but may as well leave it */
 void memdestroy()
@@ -31,7 +36,7 @@ void *malloc(size_t size)
     if ( size == 0 ) return NULL;
 
     /* mainVpl not created by the user, we'll need to create our own instead */
-    if ( mainVpl < 0 )
+    if ( mainVpl < 0 && useVpl)
     {
         memcreate(DEFAULT_VPL_SIZE); /* 16 KB for now */
     }
@@ -41,7 +46,7 @@ void *malloc(size_t size)
 
     /* We actually need to allocate an extra ptr to store the ptr */
     size_t total_size = size + sizeof(uintptr_t)*2;
-    if ( size > MAX_VPL_ALLOC_SIZE || sceKernelTryAllocateVpl(mainVpl, total_size, (void **)&ptr) < 0 ) {
+    if ( !useVpl || size > MAX_VPL_ALLOC_SIZE || sceKernelTryAllocateVpl(mainVpl, total_size, (void **)&ptr) < 0 ) {
         uid = sceKernelAllocPartitionMemory(PSP_MEMORY_PARTITION_USER, "", PSP_SMEM_High, total_size, NULL);
         if ( uid < 0 ) return NULL; /* No mem! */
         ptr = sceKernelGetBlockHeadAddr(uid);
@@ -57,7 +62,7 @@ void *memalign(unsigned int align, size_t size)
     if ( size == 0 || (align & (align - 1)) ) return NULL;
 
     /* mainVpl not created by the user, we'll need to create our own instead */
-    if ( mainVpl < 0 )
+    if ( mainVpl < 0 && useVpl)
     {
         memcreate(DEFAULT_VPL_SIZE); /* 16 KB for now */
     }
@@ -67,7 +72,7 @@ void *memalign(unsigned int align, size_t size)
 
     /* We need to allocate size + alignment + extra ptr because that's what it needs in the worst case scenario */
     size_t total_size = size + align + sizeof(uintptr_t)*2;
-    if ( size > MAX_VPL_ALLOC_SIZE || sceKernelTryAllocateVpl(mainVpl, total_size, (void **)&ptr) < 0 ) {
+    if ( !useVpl || size > MAX_VPL_ALLOC_SIZE || sceKernelTryAllocateVpl(mainVpl, total_size, (void **)&ptr) < 0 ) {
         uid = sceKernelAllocPartitionMemory(PSP_MEMORY_PARTITION_USER, "", PSP_SMEM_High, total_size, NULL);
         if ( uid < 0 ) return NULL; /* No mem! */
         ptr = sceKernelGetBlockHeadAddr(uid);
@@ -87,7 +92,7 @@ void free(void* ptr)
 
     SceUID uid = ((uintptr_t *)ptr)[-2]; /* Get saved Sce ID */
     void *original = (void *)((uintptr_t *)ptr)[-1]; /* Get saved pointer from previous 4 bytes */
-    if (uid == mainVpl)
+    if (useVpl && uid == mainVpl)
         sceKernelFreeVpl(mainVpl, original);
     else {
         sceKernelFreePartitionMemory(uid);

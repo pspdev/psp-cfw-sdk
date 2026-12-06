@@ -94,6 +94,7 @@ extern "C" {
 #define LIVE_EXPLOIT_ID "Live" // default loader name
 #define CIPL_EXPLOIT_ID "cIPL" // loader name for Custom IPL
 #define DC_EXPLOIT_ID "DC" // loader name for Despertar del Cementerio
+#define TM_EXPLOIT_ID "TM" // loader name for Time Machine
 
 /*
 Device identifier. Used as extension of psp_model.

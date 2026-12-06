@@ -59,3 +59,7 @@ unsigned long strtoul(const char *nptr, char **endptr, register int base)
 		*endptr = (char *) (any ? s - 1 : nptr);
 	return (acc);
 }
+
+int atoi(const char *nptr){
+	return (int)strtoul(nptr, (char **)0, 10);
+}

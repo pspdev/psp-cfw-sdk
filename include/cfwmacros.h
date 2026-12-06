@@ -92,6 +92,9 @@
     _sw(JR_RA, a);\
     _sw(LI_V0(1), a + 4);\
 
+#define MAKE_DUMMY_FUNCTION0 MAKE_DUMMY_FUNCTION_RETURN_0
+#define MAKE_DUMMY_FUNCTION1 MAKE_DUMMY_FUNCTION_RETURN_1
+
 // Array Element Counter
 #define NELEMS(n) ((sizeof(n)) / sizeof(n[0]))
 

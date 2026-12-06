@@ -23,6 +23,9 @@ void BtcnfPathHandlerM33(char* path){
             case MODE_NP9660:
                 suffix = "_np.bin";
                 break;
+            case BOOT_MODE_RECOVERY:
+                suffix = "_recovery.bin";
+                break;
             case MODE_UMD:
             default: break;
         }

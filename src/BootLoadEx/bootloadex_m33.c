@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include <cfwmacros.h>
+#include <pspheaders.h>
 #include <pspbtcnf.h>
 #include <rebootexconfig.h>
 #include <systemctrl.h>
@@ -32,4 +33,11 @@ void BtcnfPathHandlerM33(char* path){
 
 int UnpackBootConfigM33(char *buffer, int length){
     return length;
+}
+
+int M33PRXDecrypt(void* buf, unsigned int size, unsigned int * newsize){
+    unPatchLoadCorePRXDecrypt();
+    unPatchLoadCoreCheckExec();
+    flushCache();
+    return 0;
 }

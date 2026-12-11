@@ -17,16 +17,16 @@ void BtcnfPathHandlerM33(char* path){
     if (ble_config->boot_type == TYPE_REBOOTEX){
         RebootexConfigM33 *rebootex_param = (void *)REBOOTEX_CONFIG;
         switch (rebootex_param->iso_mode){
-            case MODE_MARCH33:
+            case BOOT_MODE_MARCH33:
                 suffix = "_m33.bin";
                 break;
-            case MODE_NP9660:
+            case BOOT_MODE_NP9660:
                 suffix = "_np.bin";
                 break;
             case BOOT_MODE_RECOVERY:
                 suffix = "_recovery.bin";
                 break;
-            case MODE_UMD:
+            case BOOT_MODE_NORMAL:
             default: break;
         }
     }

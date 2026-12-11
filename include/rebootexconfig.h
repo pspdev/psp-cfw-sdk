@@ -112,7 +112,7 @@ typedef struct RebootexConfigM33_390 {
 
 typedef struct RebootexConfigM33 {
     char    iso_filename[REBOOTEX_FILELEN_MAX_M33];
-    SEConfigM33 config;
+    u8      config[112]; /* Legacy handoff excludes bootconffileindex. */
     int     iso_mode;
     int     ram2;
     int     ram9;

@@ -128,6 +128,8 @@ extern u32 UnpackBootConfigArg;
 
 // available seed keys
 extern void* seed_key_660tt[];
+extern void* seed_key_502tt[];
+extern void* seed_key_555tt[];
 extern void* seed_key_639[];
 extern void* seed_key_620[];
 extern void* seed_key_570[];

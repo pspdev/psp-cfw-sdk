@@ -12,6 +12,8 @@ C_OBJS = \
 	seedkey550.o \
 	seedkey500.o \
 	seedkey660tt.o \
+	seedkey502tt.o \
+	seedkey555tt.o \
 	patches_psp.o \
 	patches_vita.o \
 	bootloadex_ark.o \

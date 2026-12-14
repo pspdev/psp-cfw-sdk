@@ -65,6 +65,7 @@ static const struct {
     { 0xCA560AA6, 0x2E208358, 0x9000 }, // 6.20
     { 0xE69BF9BA, 0x1200FC00, 0x9000 }, // 5.70
     { 0xB05E960B, 0x2159F4BB, 0x9000 }, // 5.00/5.50
+    { 0x7CF1CD3E, 0x323366CA, 0x9000 } // earliest
 };
 
 

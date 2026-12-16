@@ -135,6 +135,8 @@ extern void* seed_key_620[];
 extern void* seed_key_570[];
 extern void* seed_key_550[];
 extern void* seed_key_500[];
+extern void* seed_key_421[];
+extern void* seed_key_420[];
 extern void* seed_key_401[];
 extern void* seed_key_340[];
 extern void* seed_key_310[];

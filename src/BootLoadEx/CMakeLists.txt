@@ -11,6 +11,8 @@ target_sources(bootloadex PRIVATE
 	seedkey570.c
 	seedkey550.c
 	seedkey500.c
+	seedkey421.c
+	seedkey420.c
 	seedkey401.c
 	seedkey340.c
 	seedkey310.c

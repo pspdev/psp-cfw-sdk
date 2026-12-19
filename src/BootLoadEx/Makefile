@@ -11,6 +11,12 @@ C_OBJS = \
 	seedkey570.o \
 	seedkey550.o \
 	seedkey500.o \
+	seedkey421.o \
+	seedkey420.o \
+	seedkey401.o \
+	seedkey340.o \
+	seedkey310.o \
+	seedkey271.o \
 	seedkey660tt.o \
 	seedkey502tt.o \
 	seedkey555tt.o \

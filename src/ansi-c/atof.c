@@ -5,11 +5,11 @@
 #define isdigit(c) (c >= '0' && c <= '9')
 
 /* Taken from https://github.com/GaloisInc/minlibc/blob/master/atof.c */
-double atof(const char *s)
+float atof(const char *s)
 {
   // This function stolen from either Rolf Neugebauer or Andrew Tolmach. 
   // Probably Rolf.
-  double a = 0.0;
+  float a = 0.0f;
   int e = 0;
   int c;
   int initial_sign = 1;
@@ -26,14 +26,14 @@ double atof(const char *s)
   }
 
   while (isdigit(c)) {
-    a = a*10.0 + (c - '0');
+    a = a*10.0f + (c - '0');
     c = *s++;
   }
 
   if (c == '.') {
     c = *s++;
     while (isdigit(c)) {
-      a = a*10.0 + (c - '0');
+      a = a*10.0f + (c - '0');
       e = e-1;
       c = *s++;
     }
@@ -57,11 +57,11 @@ double atof(const char *s)
   }
 
   while (e > 0) {
-    a *= 10.0;
+    a *= 10.0f;
     e--;
   }
   while (e < 0) {
-    a *= 0.1;
+    a *= 0.1f;
     e++;
   }
 

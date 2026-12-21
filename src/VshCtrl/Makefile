@@ -24,11 +24,12 @@ OBJS = \
 	VshCtrl_0018.o \
 	VshCtrl_0019.o \
 	VshCtrl_0020.o \
+	VshCtrl_0021.o \
 
 PSPSDK=$(shell psp-config --pspsdk-path)
 
 CC=psp-gcc
-INCDIR = 
+INCDIR =
 CFLAGS = -std=c99 -Os -G0 -Wall -fno-builtin-printf -I$(PSPSDK)/include
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS = $(CFLAGS)

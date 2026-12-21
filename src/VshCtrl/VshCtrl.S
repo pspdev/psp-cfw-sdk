@@ -68,3 +68,6 @@
 #ifdef F_VshCtrl_0020
 	IMPORT_FUNC  "VshCtrlLib",0xAEB3290C,vctrlVSHSetSpeed
 #endif
+#ifdef F_VshCtrl_0021
+	IMPORT_FUNC  "VshCtrlLib",0x473BC30E,vctrlMountIso
+#endif
